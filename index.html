@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusSync — Deadline Radar &amp; SkillSwap</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>CampusSync</h1>
+        <p class="subtitle">Unified Class Deadline Radar &amp; Peer Skill-Exchange Hub</p>
+      </div>
+      <div class="stats-bar" id="stats-bar">
+        <span class="stat-pill" id="stat-pending">0 Pending</span>
+        <span class="stat-pill urgent" id="stat-urgent">0 Urgent (&le;48h)</span>
+        <span class="stat-pill peer" id="stat-peers">0 Skill Peers</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-nav container">
+    <button class="tab-btn active" data-tab="deadlines" id="tab-deadlines">
+      Deadline Radar
+    </button>
+    <button class="tab-btn" data-tab="skills" id="tab-skills">
+      SkillSwap Directory
+    </button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: DEADLINE RADAR -->
+    <section id="section-deadlines" class="module-section active">
+      <div class="toolbar">
+        <div class="filters">
+          <select id="filter-subject" aria-label="Filter by Subject">
+            <option value="ALL">All Subjects</option>
+            <option value="Git & Version Control">Git &amp; Version Control</option>
+            <option value="Data Structures">Data Structures</option>
+            <option value="DBMS">DBMS</option>
+            <option value="Web Development">Web Development</option>
+          </select>
+          <select id="filter-urgency" aria-label="Filter by Status">
+            <option value="ALL">All Tasks</option>
+            <option value="URGENT">Urgent (&le;48 Hours)</option>
+            <option value="PENDING">Pending Only</option>
+            <option value="COMPLETED">Completed</option>
+          </select>
+        </div>
+        <button class="btn primary" id="toggle-deadline-form">+ Add Deadline</button>
+      </div>
+
+      <form id="deadline-form" class="card form-panel hidden">
+        <h3>Post New Class Deadline</h3>
+        <div class="form-grid">
+          <input type="text" id="dl-title" placeholder="Task title (e.g., Lab Record Exp 1-12)" required />
+          <select id="dl-subject" required>
+            <option value="Git & Version Control">Git &amp; Version Control</option>
+            <option value="Data Structures">Data Structures</option>
+            <option value="DBMS">DBMS</option>
+            <option value="Web Development">Web Development</option>
+          </select>
+          <select id="dl-type" required>
+            <option value="Assignment">Assignment</option>
+            <option value="Lab Record">Lab Record</option>
+            <option value="Mini-Project">Mini-Project</option>
+            <option value="Exam">Exam</option>
+          </select>
+          <input type="date" id="dl-date" required />
+          <input type="text" id="dl-skill" placeholder="Related skill tag (e.g., Git, Python, SQL)" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Save Deadline</button>
+          <button type="button" class="btn ghost" id="cancel-deadline-form">Cancel</button>
+        </div>
+      </form>
+
+      <div id="deadlines-grid" class="card-grid"></div>
+    </section>
+
+    <!-- TAB 2: SKILLSWAP DIRECTORY -->
+    <section id="section-skills" class="module-section">
+      <div id="bridge-banner" class="bridge-banner hidden">
+        <span id="bridge-banner-text">Showing peers for skill: <strong>Git</strong></span>
+        <button class="btn small ghost" id="clear-skill-filter">Show All Peers</button>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters">
+          <input type="text" id="search-skill" placeholder="Search skill (Python, Java, Git, UI...)" />
+          <select id="filter-post-type" aria-label="Filter by Post Type">
+            <option value="ALL">All Posts</option>
+            <option value="OFFER">Offering Help</option>
+            <option value="REQUEST">Learning Requests</option>
+          </select>
+        </div>
+        <button class="btn primary" id="toggle-skill-form">+ Post Skill / Request</button>
+      </div>
+
+      <form id="skill-form" class="card form-panel hidden">
+        <h3>Publish Skill Profile or Learning Request</h3>
+        <div class="form-grid">
+          <input type="text" id="sk-name" placeholder="Your Name & Semester (e.g., Ananya - 4th Sem)" required />
+          <select id="sk-mode" required>
+            <option value="OFFER">Offering a Skill</option>
+            <option value="REQUEST">Requesting Help</option>
+          </select>
+          <input type="text" id="sk-offer" placeholder="Skill You Can Teach (e.g., Python, Git)" required />
+          <input type="text" id="sk-want" placeholder="Skill You Want to Learn (e.g., SQL, Figma)" required />
+          <input type="text" id="sk-note" placeholder="Availability / Contact note (e.g., Library 4 PM)" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn primary">Publish Card</button>
+          <button type="button" class="btn ghost" id="cancel-skill-form">Cancel</button>
+        </div>
+      </form>
+
+      <div id="skills-grid" class="card-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>CampusSync v1.0 &bull; Developed by M Irshan (4AL25IC029) &bull; Git Lab Mini-Project</p>
+  </footer>
+
+  <script src="js/deadlines.js"></script>
+  <script src="js/skills.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
