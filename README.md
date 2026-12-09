@@ -5,4 +5,4 @@ CampusSync combines **Deadline Radar** (a shared class assignment, lab record, a
 ## Features
 - **Deadline Radar:** Filter tasks by subject or urgency, mark tasks completed, and highlight deadlines due within 48 hours.
 - **SkillSwap Directory:** Publish skills you can teach or learning requests, search classmates by skill, and propose swaps.
-- **Smart Module Bridge:** Click **Need Help? Find Peer** on any deadline card to find classmates skilled in that subject.
+- **Smart Module Bridge:** Click **Need Help? Find Peer** on any deadline card to find classmates skilled in that subject.Built by M Irshan (USN: 4AL25IC029)
